@@ -1,0 +1,186 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Noto Sans KR", sans-serif;
+  background: #fafafa;
+  color: #1f2328;
+}
+header {
+  background: #1f2937;
+  color: white;
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+header h1 { margin: 0 0 8px; font-size: 18px; }
+.meta-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.meta-bar button, .meta-bar select {
+  background: #374151;
+  color: white;
+  border: 1px solid #4b5563;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.meta-bar button:hover { background: #4b5563; }
+#counter { font-variant-numeric: tabular-nums; padding: 0 6px; }
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr 360px;
+  gap: 14px;
+  padding: 14px;
+  align-items: start;
+}
+@media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+
+.meta-panel {
+  grid-column: 1 / -1;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.meta-panel .pill {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.meta-panel .pill.gold   { background: #fef3c7; color: #92400e; }
+.meta-panel .pill.high   { background: #dcfce7; color: #166534; }
+.meta-panel .pill.medium { background: #e0e7ff; color: #3730a3; }
+.meta-panel .pill.low    { background: #fee2e2; color: #991b1b; }
+.meta-panel .pill.level  { background: #ede9fe; color: #5b21b6; }
+.meta-panel .pill.diff-easy   { background: #dcfce7; color: #166534; }
+.meta-panel .pill.diff-medium { background: #fef9c3; color: #854d0e; }
+.meta-panel .pill.diff-hard   { background: #fee2e2; color: #991b1b; }
+.meta-panel .pill.diff-unknown{ background: #f3f4f6; color: #6b7280; }
+.meta-panel .pill.lvl-school        { background: #dcfce7; color: #166534; }
+.meta-panel .pill.lvl-undergrad     { background: #dbeafe; color: #1e40af; }
+.meta-panel .pill.lvl-olympiad      { background: #fef3c7; color: #92400e; }
+.meta-panel .pill.lvl-research      { background: #fce7f3; color: #9d174d; }
+.meta-panel .pill.lvl-mixed         { background: #f3f4f6; color: #4b5563; }
+
+section.nl-panel, section.code-panel, aside.explain-panel {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+.resizable {
+  position: relative;
+  resize: vertical;
+  overflow: auto;
+  min-height: 120px;
+  max-height: 80vh;
+}
+.resize-h {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 6px;
+  cursor: ns-resize;
+  background: linear-gradient(transparent, #e5e7eb);
+}
+aside.explain-panel { position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow: auto; }
+.overall {
+  background: #fff7ed;
+  border-left: 3px solid #f59e0b;
+  border-radius: 3px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.overall:empty { display: none; }
+.code .line.has-llm .ln::after { content: " ✨"; color: #f59e0b; }
+.llm-block {
+  margin: 6px 0 10px;
+  padding: 8px 10px;
+  background: #fffbeb;
+  border-left: 3px solid #f59e0b;
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.llm-block .label { font-size: 11px; color: #b45309; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+
+h2 { font-size: 15px; margin: 0 0 8px; color: #111827; }
+.hint { font-weight: normal; font-size: 12px; color: #6b7280; }
+.block { margin-bottom: 12px; }
+.block h3 { font-size: 12px; color: #6b7280; margin: 0 0 4px; text-transform: uppercase; letter-spacing: .5px; }
+pre.nl {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font: 13px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif;
+  min-height: 40px;
+}
+pre.nl.textbook {
+  background: #f5f3ff;
+  border-left: 3px solid #7c3aed;
+  font: 14px/1.7 "Iowan Old Style", "Charter", "Noto Serif KR", Georgia, serif;
+}
+ul.tok-list { padding-left: 18px; margin: 4px 0 8px; }
+ul.tok-list .tok {
+  font-family: "Fira Code", monospace;
+  background: #f3f4f6;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.code {
+  background: #0d1117;
+  color: #e6edf3;
+  border-radius: 4px;
+  font: 13px/1.55 "Fira Code", "Menlo", "Consolas", monospace;
+  padding: 6px 0;
+  overflow-x: auto;
+  min-height: 40px;
+}
+.code .line {
+  display: flex;
+  padding: 0 10px;
+  cursor: pointer;
+  white-space: pre;
+}
+.code .line:hover { background: #161b22; }
+.code .line.active { background: #1f2937; outline: 1px solid #6366f1; }
+.code .ln {
+  color: #6e7681;
+  width: 28px;
+  text-align: right;
+  margin-right: 12px;
+  user-select: none;
+}
+.code .src { flex: 1; }
+.code .kw    { color: #ff7b72; }   /* theorem, lemma, def, by, ... */
+.code .tac   { color: #d2a8ff; }   /* tactics */
+.code .id    { color: #79c0ff; }   /* identifier */
+.code .lit   { color: #a5d6ff; }
+.code .cmnt  { color: #8b949e; font-style: italic; }
+.code .sym   { color: #ff7b72; }   /* := → ↔ ∀ ∃ */
+
+#explain { font-size: 13px; line-height: 1.55; }
+#explain .raw { font-family: "Fira Code", monospace; background: #f3f4f6; padding: 6px 8px; border-radius: 4px; white-space: pre-wrap; word-break: break-word; }
+#explain .summary { margin: 8px 0 6px; padding: 6px 8px; background: #eef2ff; border-left: 3px solid #6366f1; border-radius: 3px; }
+#explain h4 { font-size: 12px; margin: 10px 0 4px; color: #6b7280; text-transform: uppercase; letter-spacing: .5px; }
+#explain ul { padding-left: 18px; margin: 0; }
+#explain ul li { margin: 3px 0; }
+#explain .tok { font-family: "Fira Code", monospace; background: #f3f4f6; padding: 1px 5px; border-radius: 3px; color: #be185d; }
+
+.quick-guide { padding-left: 18px; font-size: 12px; line-height: 1.55; }
+.quick-guide code { font-family: "Fira Code", monospace; background: #f3f4f6; padding: 0 4px; border-radius: 3px; }
+
+footer { padding: 10px 20px; font-size: 12px; color: #6b7280; text-align: center; border-top: 1px solid #e5e7eb; }

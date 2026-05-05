@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Lean4 ↔ NL Dataset Viewer</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>Lean4 ↔ NL Dataset Viewer</h1>
+  <div class="meta-bar">
+    <span id="counter">0 / 0</span>
+    <button id="prev">◀ 이전</button>
+    <button id="next">다음 ▶</button>
+    <button id="rand">🎲 무작위</button>
+    <label>출처 필터:
+      <select id="src-filter"><option value="">(전체)</option></select>
+    </label>
+    <label>kind:
+      <select id="kind-filter"><option value="">(전체)</option></select>
+    </label>
+    <label title="nl_statement 또는 nl_proof가 있는 샘플만 표시">
+      <input type="checkbox" id="nl-only" checked> NL 있는 것만
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="meta-panel" id="meta-panel"></section>
+
+  <section class="nl-panel resizable" id="nl-panel">
+    <h2>📝 자연어</h2>
+    <div class="block">
+      <h3>nl_statement</h3>
+      <pre id="nl-stmt" class="nl"></pre>
+    </div>
+    <div class="block">
+      <h3>nl_proof</h3>
+      <pre id="nl-proof" class="nl"></pre>
+    </div>
+    <div class="block">
+      <h3>🇩🇰 한국어 번역 (gpt-5)</h3>
+      <pre id="nl-textbook" class="nl textbook"></pre>
+    </div>
+    <div class="resize-h" data-target="nl-panel" title="드래그해서 높이 조절"></div>
+  </section>
+
+  <section class="code-panel resizable" id="code-panel">
+    <h2>🔣 Lean4 코드 <span class="hint">(줄 클릭 시 우측에 설명, ✨는 LLM 해설 있음)</span></h2>
+    <div class="block">
+      <h3>lean4_statement</h3>
+      <div id="lean-stmt" class="code"></div>
+    </div>
+    <div class="block">
+      <h3>lean4_proof</h3>
+      <div id="lean-proof" class="code"></div>
+    </div>
+    <div class="resize-h" data-target="code-panel" title="드래그해서 높이 조절"></div>
+  </section>
+
+  <aside class="explain-panel">
+    <h2>💡 설명</h2>
+    <div id="overall" class="overall"></div>
+    <div id="explain"><em>왼쪽 코드의 한 줄을 클릭하세요.</em></div>
+    <hr>
+    <details open>
+      <summary>Lean4 빠른 가이드</summary>
+      <ul class="quick-guide">
+        <li><b>theorem / lemma</b>: 증명할 명제. 둘은 거의 동의어 (lemma는 보조정리).</li>
+        <li><b>def</b>: 정의 (함수·구조 등).</li>
+        <li><b>:=</b>: "정의/증명 본문이 다음과 같다".</li>
+        <li><b>by</b>: 이후부터는 <i>tactic</i>(자동 증명 명령)으로 채운다.</li>
+        <li><b>intro x</b>: ∀ 또는 →의 가정 <code>x</code>를 도입.</li>
+        <li><b>exact e</b>: 증명을 정확히 식 <code>e</code>로 끝낸다.</li>
+        <li><b>apply f</b>: 결론이 목표와 맞는 정리 <code>f</code>를 적용.</li>
+        <li><b>rw [h]</b>: 등식 <code>h</code>로 목표를 다시 쓰기.</li>
+        <li><b>simp</b>: 단순화 자동화.</li>
+        <li><b>ring / linarith / norm_num</b>: 산술/대수 자동 결정.</li>
+        <li><b>⊢</b>: 현재 증명해야 할 목표(goal).</li>
+        <li><b>∀ ∃ → ↔ ¬</b>: 모든·존재·함의·동치·부정.</li>
+        <li><b>ℕ ℤ ℚ ℝ ℂ</b>: 자연수/정수/유리수/실수/복소수.</li>
+      </ul>
+    </details>
+  </aside>
+</main>
+
+<footer>
+  <small>샘플 출처: <code>data/samples/samples.jsonl</code> (출처별 3개 무작위) ·
+  스키마: <a href="../../SCHEMA.md">SCHEMA.md</a> ·
+  전체 설명: <a href="../../DATASET.md">DATASET.md</a></small>
+</footer>
+
+<script src="glossary.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
